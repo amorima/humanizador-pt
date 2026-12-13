@@ -1,0 +1,27 @@
+name: Padrão novo
+description: Sugerir um tique de escrita automática, uma marca de pt-BR ou um decalque que a skill ainda não apanha.
+labels: ["padrão"]
+body:
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Exemplo real
+      description: Cola uma ou mais frases onde o padrão aparece.
+    validations:
+      required: true
+  - type: textarea
+    id: correcao
+    attributes:
+      label: Como ficaria em português de Portugal
+    validations:
+      required: true
+  - type: textarea
+    id: quando-fica
+    attributes:
+      label: Quando é legítimo
+      description: Há contextos em que a expressão está certa e não deve ser tocada?
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte (opcional)
+      description: Ciberdúvidas, livro de estilo, gramática, artigo.

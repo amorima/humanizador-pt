@@ -1,0 +1,35 @@
+name: Reescrita com problemas
+description: A skill mudou um facto, estragou a voz do autor, deixou um tique ou introduziu um brasileirismo.
+labels: ["comportamento"]
+body:
+  - type: input
+    id: agente
+    attributes:
+      label: Agente e modelo
+      description: Por exemplo, Claude Code com Claude Sonnet 5.5, ou Codex.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Humanizador PT
+    validations:
+      required: true
+  - type: textarea
+    id: pedido
+    attributes:
+      label: Pedido e texto original
+    validations:
+      required: true
+  - type: textarea
+    id: resposta
+    attributes:
+      label: O que a skill devolveu
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que esperavas
+    validations:
+      required: true

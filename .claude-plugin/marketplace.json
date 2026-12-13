@@ -1,0 +1,17 @@
+{
+  "name": "humanizador-pt",
+  "owner": {
+    "name": "António Amorim",
+    "url": "https://github.com/amorima"
+  },
+  "description": "Instalar o Humanizador PT como plugin do Claude Code.",
+  "plugins": [
+    {
+      "name": "humanizador-pt",
+      "source": "./",
+      "description": "Rever ou reescrever texto em português europeu para que soe escrito por uma pessoa de Portugal, sem mudar o que diz.",
+      "license": "MIT",
+      "keywords": ["escrita", "revisão", "português", "pt-PT", "humanizar", "estilo"]
+    }
+  ]
+}

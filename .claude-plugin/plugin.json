@@ -1,0 +1,13 @@
+{
+  "name": "humanizador-pt",
+  "description": "Rever ou reescrever texto em português europeu para que soe escrito por uma pessoa de Portugal, sem mudar o que diz.",
+  "version": "1.0.0",
+  "author": {
+    "name": "António Amorim",
+    "url": "https://github.com/amorima"
+  },
+  "homepage": "https://github.com/amorima/humanizador-pt",
+  "repository": "https://github.com/amorima/humanizador-pt",
+  "license": "MIT",
+  "keywords": ["escrita", "revisão", "português", "pt-PT", "humanizar", "estilo"]
+}

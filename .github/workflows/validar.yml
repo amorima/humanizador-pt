@@ -1,0 +1,33 @@
+name: Validar pacote
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validar ficheiros do pacote
+        run: python3 ferramentas/validar.py
+      - name: Testar o verificador
+        run: python3 testes/test_verificar.py
+      - name: Gerar o ZIP
+        run: bash ferramentas/empacotar.sh
+      - name: Confirmar que o Skills CLI encontra a skill
+        run: npx --yes skills add . --list
+      - name: Validar o plugin do Claude Code
+        run: |
+          npm install --global @anthropic-ai/claude-code
+          claude plugin validate .

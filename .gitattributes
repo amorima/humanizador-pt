@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# O ZIP do código-fonte não precisa das ferramentas de desenvolvimento.
+/testes export-ignore
+/ferramentas export-ignore
+/.github export-ignore

@@ -1,0 +1,43 @@
+name: Lançar versão
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  lancar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirmar que a tag coincide com a versão do pacote
+        run: |
+          versao=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          if [ "v$versao" != "$GITHUB_REF_NAME" ]; then
+            echo "A tag $GITHUB_REF_NAME não coincide com a versão $versao do plugin.json."
+            exit 1
+          fi
+      - name: Testar o verificador
+        run: python3 testes/test_verificar.py
+      - name: Gerar o ZIP
+        run: bash ferramentas/empacotar.sh
+      - name: Extrair as notas da versão do CHANGELOG
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            $0 == "## " v {dentro=1; next}
+            /^## / && dentro {exit}
+            dentro {print}
+          ' CHANGELOG.md > notas.md
+      - name: Criar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/humanizador-pt.zip dist/humanizador-pt.skill \
+            --title "Humanizador PT $GITHUB_REF_NAME" \
+            --notes-file notas.md
