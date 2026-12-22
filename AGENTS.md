@@ -12,7 +12,9 @@ Mantém a skill portável: as instruções não podem depender de um agente em p
 
 - `skills/humanizador-pt/SKILL.md`: as instruções que o agente lê em cada uso. É a fonte de verdade do comportamento.
 - `skills/humanizador-pt/referencias/padroes-ia.md`: o catálogo de padrões, numerados a partir de 1 e agrupados por secções.
-- `skills/humanizador-pt/referencias/variedade-pt-pt.md` e `registos.md`: regras de variedade europeia e de registo.
+- `skills/humanizador-pt/referencias/variedade-pt-pt.md`: regras de variedade europeia e de tratamento.
+- `skills/humanizador-pt/referencias/registos/`: um ficheiro por género de texto.
+- `skills/humanizador-pt/referencias/areas/`: um ficheiro de terminologia por área profissional.
 - `skills/humanizador-pt/referencias/fontes.md`: fontes em APA 7. Dados em falta assinalam-se entre parênteses retos, nunca se inventam.
 - `skills/humanizador-pt/scripts/verificar.py`: verificador de candidatos.
 - `.claude-plugin/plugin.json` e `marketplace.json`: plugin e marketplace do Claude Code. O plugin descobre a skill na pasta `skills/`.
@@ -24,9 +26,10 @@ Mantém a skill portável: as instruções não podem depender de um agente em p
 
 - **Padrões.** Numerados a partir de 1, sem falhas. Um tique novo só ganha número quando nenhum padrão existente o cobre; de preferência, junta-o a um existente. Se acrescentares, retirares ou renumerares um padrão, atualiza a tabela e o título "Os N padrões" do README, as referências "padrão N" no verificador e no SKILL.md, e a tabela resumo do SKILL.md se for o caso.
 - **Verificador.** Cada padrão novo no verificador leva pelo menos um caso em `DEVE_ASSINALAR` nos testes. Cada falso positivo corrigido leva um caso em `LIMPOS`.
+- **Áreas.** Cada ficheiro abre-se sozinho, por isso tem de se bastar. Leva os decalques, os termos e a secção "Onde confirmar", com ligações. O número entre parênteses retos ([1]) só se põe num termo que viste mesmo nessa fonte; sem número, o termo é uso corrente por confirmar. O limite é de 450 palavras: entram os erros frequentes, não um glossário completo. Uma área nova tem de entrar na tabela do SKILL.md.
 - **Versão.** A mesma em três sítios: `metadata.version` no SKILL.md, o primeiro título do CHANGELOG.md e `version` no `plugin.json`. Segue versionamento semântico: correções são PATCH, regras ou padrões novos são MINOR, mudanças que alteram o que a skill devolve por defeito são MAJOR.
 - **Descrição.** Os manifestos usam a primeira frase da descrição do SKILL.md.
-- **Comprimento.** O SKILL.md é lido inteiro em cada uso. O validador limita-o a 4500 palavras; o pormenor vai para `referencias/`.
+- **Comprimento.** O SKILL.md é lido inteiro em cada uso. O validador limita-o a 3200 palavras; o pormenor vai para `referencias/`, em ficheiros pequenos que se abrem um a um. Um ficheiro novo só serve se o SKILL.md disser quando o ler.
 - **Histórico.** Qualquer mudança de comportamento ou correção não óbvia leva uma nota curta no CHANGELOG.md.
 
 ## Antes de publicar

@@ -14,13 +14,13 @@ npx skills add amorima/humanizador-pt
 
 | Original | Depois do Humanizador PT |
 |---|---|
-| Num mundo cada vez mais digital, a criação do novo site marca um momento decisivo na história da empresa, refletindo uma visão de futuro. | O site novo entrou no ar em março e já recebe metade das encomendas. |
+| Num mundo cada vez mais digital, a criação do novo site, em março, marca um momento decisivo na história da empresa, refletindo uma visão de futuro. | A empresa criou um site novo em março. |
 | Você está fazendo um ótimo trabalho no gerenciamento da equipe. Me avise se precisar de algo. | Estás a fazer um ótimo trabalho a gerir a equipa. Avisa-me se precisares de alguma coisa. |
-| A empresa reduziu o consumo de água em 20%, reforçando o seu compromisso com a sustentabilidade e contribuindo para um futuro mais verde. | A empresa reduziu o consumo de água em 20% entre 2023 e 2025. |
+| A empresa reduziu o consumo de água em 20% entre 2023 e 2025, reforçando o seu compromisso com a sustentabilidade e contribuindo para um futuro mais verde. | A empresa reduziu o consumo de água em 20% entre 2023 e 2025. |
 | Procedeu-se à realização de uma análise dos dados com vista à identificação de tendências. | Analisámos os dados para identificar tendências. |
 | Excelente pergunta! A biblioteca passa a abrir aos domingos. Espero que ajude! | A biblioteca passa a abrir aos domingos. |
 
-Os exemplos que dependem de um facto (as datas, a percentagem) só funcionam porque o facto estava no original ou é conhecido. A skill não inventa dados: se o texto é genérico e não há um pormenor verdadeiro para pôr no lugar, simplifica ou pergunta.
+Os factos da segunda coluna estão todos na primeira. A skill não inventa dados: se o texto é genérico e não há um pormenor verdadeiro para pôr no lugar, simplifica ou pergunta.
 
 E às vezes o original já está bem.
 
@@ -33,6 +33,16 @@ A skill decide primeiro o registo (comum, académico, profissional, instituciona
 Há regras que vencem tudo o resto: as citações diretas ficam tal e qual, os factos e as relações entre eles (classificações, empates, causa e correlação) mantêm-se, os pedidos e prazos continuam claros e a conclusão do autor fica com a força que tinha.
 
 O texto académico segue a norma APA 7 e as convenções portuguesas (vírgula decimal, 1.º, meses em minúscula, aspas angulares ou curvas sem mistura). Quando há uma norma da instituição (guia da faculdade, livro de estilo da empresa), vence essa norma.
+
+### Terminologia por área
+
+Cada área profissional tem o seu vocabulário e os seus decalques do inglês. A skill traz um ficheiro para cada uma: design, software, inteligência artificial, saúde, humanidades e ciências sociais, direito, economia, educação e estatística. Cada ficheiro indica o que evitar, o que preferir, os termos que ficam em inglês e as fontes onde confirmar.
+
+A skill identifica a área do texto e abre só esse ficheiro, uma vez por conversa. Se um termo não estiver lá e o agente tiver acesso à web, confirma esse termo numa fonte da área. Se não o conseguir confirmar, mantém o teu e avisa.
+
+### As tuas definições não interferem
+
+Enquanto a skill está a ser usada, as preferências de língua e estilo do `CLAUDE.md`, do `AGENTS.md`, das definições do Claude ou da memória não se aplicam ao texto. Para as usar, basta pedir: `Humaniza isto e segue também as regras de escrita do meu CLAUDE.md.` As outras instruções (segurança, permissões, processo de trabalho) continuam a valer.
 
 ## Como usar
 
@@ -67,6 +77,12 @@ A skill traz um verificador em Python, sem dependências, que aponta candidatos 
 python3 skills/humanizador-pt/scripts/verificar.py texto.md
 cat texto.txt | python3 skills/humanizador-pt/scripts/verificar.py
 python3 skills/humanizador-pt/scripts/verificar.py texto.md --json
+```
+
+Com `--comparar`, confronta o original com a reescrita e avisa se falta uma citação ou um número, se há números novos ou se o texto encolheu muito:
+
+```bash
+python3 skills/humanizador-pt/scripts/verificar.py --comparar original.md novo.md
 ```
 
 ## Instalação
@@ -139,9 +155,11 @@ O catálogo completo, com exemplos antes e depois, está em [`referencias/padroe
 | F. Resíduos de conversa e de rascunho | 25 Resíduos de chatbot · 26 Limites de conhecimento e palpites · 27 Título repetido na primeira frase · 28 O texto a falar de si próprio |
 | G. Leitor errado | 29 Reexplicar o que o leitor já sabe |
 
-Além dos padrões, a skill traz referências sobre a variedade europeia ([`variedade-pt-pt.md`](skills/humanizador-pt/referencias/variedade-pt-pt.md): gerúndio, colocação dos pronomes, sujeito nulo, léxico, ortografia) e sobre cada registo ([`registos.md`](skills/humanizador-pt/referencias/registos.md): tratamento, académico e APA 7, emails, texto institucional, técnico, jornalístico, marketing e ficção).
+Além dos padrões, a skill traz referências sobre a variedade europeia ([`variedade-pt-pt.md`](skills/humanizador-pt/referencias/variedade-pt-pt.md): gerúndio, colocação dos pronomes, sujeito nulo, tratamento, léxico, ortografia) e sobre cada registo ([`registos/`](skills/humanizador-pt/referencias/registos), um ficheiro por género: académico e APA 7, emails, texto institucional, técnico, jornalístico, marketing e ficção).
 
 ## Limites
+
+Os modelos mais leves (testado com o Claude Haiku) funcionam bem em textos curtos e razoavelmente em textos médios, mas em ficheiros de mais de 1000 palavras encurtam o texto e estragam citações, apesar das instruções. Para esses, usa um modelo maior, ou dá o texto por partes. Confere sempre o resultado com `--comparar`.
 
 O objetivo é texto melhor para quem o lê, não enganar detetores de IA. Um sinal de escrita automática é um indício, não uma prova, e a skill não afirma que um texto foi escrito por IA.
 
@@ -152,10 +170,12 @@ A skill pode acrescentar um pormenor concreto quando o conhece com certeza. Conf
 ```text
 skills/humanizador-pt/        a skill (é isto que se instala)
   SKILL.md                    instruções principais
-  referencias/                catálogo de padrões, variedade, registos, fontes
+  referencias/                catálogo de padrões, variedade, fontes
+  referencias/areas/          terminologia por área profissional
+  referencias/registos/       regras por género de texto
   scripts/verificar.py        verificador de candidatos
 .claude-plugin/               plugin e marketplace do Claude Code
-ferramentas/validar.py        valida o pacote (nomes, versões, padrões)
+ferramentas/validar.py        valida o pacote (nomes, versões, padrões, áreas)
 ferramentas/empacotar.sh      gera dist/humanizador-pt.zip
 testes/                       testes do verificador e casos de comportamento
 ```

@@ -48,9 +48,47 @@ Pinto, M. G. L. C. (2018). Os meandros da escrita académica: Alguns recados aos
 
 Universidade Aberta. (s.d.). *Guia de estilo APA 7.ª edição*. Repositório Aberto. https://repositorioaberto.uab.pt/bitstreams/55d608b7-a795-470e-946e-7ce887e504e7/download
 
+## Terminologia por área
+
+Ciberdúvidas da Língua Portuguesa. (s.d.). *O uso de evidência como sinónimo de prova*. https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/o-uso-de-evidencia-como-sinonimo-de-prova/35903
+
+Ciberdúvidas da Língua Portuguesa. (s.d.). *Suportar (anglicismo) e fundamentar*. https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/suportar-anglicismo-e-fundamentar/28070
+
+Ceia, C. (Coord.). (s.d.). *E-Dicionário de termos literários*. https://edtl.fcsh.unl.pt/
+
+Conselho das Finanças Públicas. (s.d.). *Glossário de termos de finanças*. https://www.cfp.pt/pt/glossario
+
+Dias, F. L. (2018). *Copywriting para sistemas de gestão, controlo e monitorização de autenticações e identidades: A perspectiva da user experience* [Dissertação de mestrado, Universidade de Aveiro]. https://ria.ua.pt/bitstream/10773/25937/1/Dias%2c%20Fanny%20Lopes.pdf
+
+EUPATI. (s.d.). *Glossário*. https://toolbox.eupati.eu/glossario/?lang=pt-pt
+
+Eurydice. (2024). *Glossário: Portugal*. https://eurydice.eacea.ec.europa.eu/pt-pt/eurypedia/portugal/glossario
+
+Experience AI. (s.d.). *Glossário de termos*. https://experience-ai.org/pt-PT/drive_resources/52.pdf
+
+Fonseca, F. (s.d.). Human-technology interaction. In *Apps e jovens adultos*. UMinho Editora. https://doi.org/10.21814/uminho.ed.82.7 [ano, organização e páginas a confirmar]
+
+Martins, A. I. C. (2017). Um olhar filológico sobre a linguagem médica: Origens e desvios. *Acta Pediátrica Portuguesa*, *48*, 154-160. https://ojs.pjp.spp.pt/article/download/10762/9123/35582
+
+Microsoft. (s.d.). *Portuguese (Portugal) localization style guide*. https://download.microsoft.com/download/9/9/5/995a8ca6-383c-439d-9db0-cd457c9c2724/por-prt-StyleGuide.pdf
+
+Ministério da Educação. (2008). *Dicionário terminológico*. https://area.dge.mec.pt/GramaTICa/DT_2008.pdf
+
+Paulino, C. D., Pestana, D., Branco, J., Singer, J., Barroso, L., & Bussab, W. (2011). *Glossário inglês-português de estatística* (2.ª ed.). Sociedade Portuguesa de Estatística & Associação Brasileira de Estatística. https://www.heliton.ufpa.br/arquivos/glossario_SPEABE.pdf
+
+Regulamento (UE) 2024/1689 do Parlamento Europeu e do Conselho, de 13 de junho de 2024. https://eur-lex.europa.eu/eli/reg/2024/1689/oj/por
+
+Reis, S. M. C. (2017). *IPBrick: Plataforma de testes automáticos* [Dissertação de mestrado, Faculdade de Engenharia da Universidade do Porto]. https://repositorio-aberto.up.pt/bitstream/10216/106896/2/208283.pdf
+
+Tribunal de Contas Europeu. (2020). *Relatório especial 04/2020: Novas tecnologias no acompanhamento agrícola*. https://op.europa.eu/webpub/eca/special-reports/new-tech-in-agri-monitoring-4-2020/pt/ [título completo a confirmar]
+
+Videira-Amaral, J. M. (1997). A pureza e os vícios da linguagem biomédica. *Acta Pediátrica Portuguesa*, *28*(5), 469-472. https://ojs.pjp.spp.pt/article/download/5739/4501/14449
+
+Consultas gerais, sem termos retirados diretamente: Caixa Geral de Depósitos (glossário bancário), Diário da República (Lexionário), Direção-Geral da Educação e Ordem dos Advogados (glossário). As ligações estão nos ficheiros das áreas.
+
 ## Padrões de escrita gerada por IA
 
-blader. (2026). *humanizer* (Versão 5.0.0) [Software]. GitHub. https://github.com/blader/humanizer
+blader. (2026). *humanizer* (Versão 5.0.2) [Software]. GitHub. https://github.com/blader/humanizer
 
 WikiProject AI Cleanup. (s.d.). *Wikipedia:Signs of AI writing*. Wikipedia. https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
 

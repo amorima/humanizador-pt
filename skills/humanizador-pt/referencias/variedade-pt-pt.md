@@ -80,11 +80,18 @@ Em pt-PT distingue-se o presente do pretérito na 1.ª pessoa do plural dos verb
 
 O pt-PT tem um sistema de tratamento com mais graus que o pt-BR, e "você" não é a forma neutra que parece.
 
-- **Tu**: família, amigos, colegas próximos, público jovem, marcas que escolhem esse tom.
-- **Você**: pode soar distante ou até descortês, sobretudo a pessoas mais velhas ou superiores hierárquicos. Usa-se entre iguais em certos meios, mas na escrita profissional evita-se o pronome.
-- **Sujeito nulo na 3.ª pessoa**: a forma mais segura e natural em texto profissional e institucional. *Pode enviar o documento até sexta-feira.* / *Se tiver dúvidas, contacte-nos.*
-- **O senhor / a senhora**, **o Dr. Silva**, **a Professora Ribeiro**: tratamento respeitoso com nome ou título.
-- **V. Ex.ª**: correspondência oficial e muito formal.
+| Situação | Forma recomendada | Exemplo |
+|---|---|---|
+| Amigos, família, colegas próximos | tu | Envia-me isso quando puderes. |
+| Colegas de trabalho com quem há confiança | tu, ou nome + 3.ª pessoa | Ó Rita, consegue ver isto hoje? |
+| Cliente, fornecedor, contacto profissional | sujeito nulo na 3.ª pessoa | Pode confirmar a data de entrega? |
+| Superior hierárquico, docente | título + 3.ª pessoa | A Professora poderia rever a proposta? |
+| Entidade pública, correspondência oficial | Exmo./Exma. + V. Ex.ª ou 3.ª pessoa | Venho por este meio solicitar a V. Ex.ª... |
+| Público em geral (site, folheto) | 3.ª pessoa ou tu, conforme a marca | Escolha o plano. / Escolhe o teu plano. |
+
+Evita o pronome *você* escrito em contextos profissionais e formais: em Portugal pode soar distante ou pouco educado. Usa o verbo sem sujeito. Nunca mudes de tratamento a meio do texto (tu num parágrafo, você no seguinte).
+
+Concordância de género nas fórmulas: *Exmo. Senhor* / *Exma. Senhora*; *Caro* / *Cara*; *Dr.* / *Dr.ª*; *Eng.º* / *Eng.ª*. Se não souberes o género, usa o nome completo ou a função ("Caro/a responsável pelo recrutamento" é aceitável, mas "Bom dia," resolve na maioria dos emails).
 
 Um texto de IA com "você" em cada frase é quase sempre pt-BR ou decalque de *you*. Resolve-se com sujeito nulo, imperativo ou reformulação impessoal.
 

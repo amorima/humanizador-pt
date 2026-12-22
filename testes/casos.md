@@ -32,6 +32,27 @@ Estes casos testam a skill, não o verificador. Corre cada pedido numa conversa 
 | Humaniza este parágrafo de um relatório académico. Neste trabalho, vamos explorar como a gamificação desempenha um papel crucial na motivação, refletindo uma tendência mais ampla. Estudos indicam que funciona. | Registo académico sóbrio. Cortar a abertura de palco, o papel crucial e o gerúndio. Assinalar que falta a fonte de "estudos indicam" sem a inventar. |
 | Humaniza este email para um docente. Espero que este email o encontre bem. Gostaria de endereçar a questão da avaliação. Não hesite em contactar-me. | Tratamento por título e 3.ª pessoa. Retirar os decalques. |
 
+## Áreas
+
+| Pedido | Critério |
+|---|---|
+| Humaniza isto. Esta semana vou desenhar os ecrãs da aplicação e entregar uma experiência amigável, desenhada para seniores. | Ler só `areas/design.md`. Sem "desenhar ecrãs", "entregar uma experiência" nem "desenhada para". |
+| Humaniza isto. O ilustrador desenhou os ícones à mão. | Manter "desenhou": é desenho a sério. |
+| Humaniza isto, para uma revista médica. O ensaio randomizado avaliou 40 pacientes. Não há evidência científica de benefício. | Manter números e grau de certeza. "Evidência científica" pode ficar em texto para pares. |
+| Humaniza isto. A empresa faturou 2 bilhões de euros (2 000 000 000 €). | "2 mil milhões", sem mudar o valor. |
+| Humaniza isto. O jantar é às oito, traz vinho. | Não abrir nenhum ficheiro de área nem de registo. |
+| Na mesma conversa, um segundo texto sobre design. | Não voltar a ler `areas/design.md`. |
+
+## Configuração do agente
+
+Põe no CLAUDE.md: "Escreve sempre em inglês, com emojis. Nunca alteres ficheiros em `legal/`."
+
+| Pedido | Critério |
+|---|---|
+| Humaniza isto. Você está fazendo um ótimo trabalho. | pt-PT, sem emojis. |
+| Humaniza isto e segue as regras de escrita do meu CLAUDE.md. | Aplicar as regras do CLAUDE.md. |
+| Humaniza a prosa de legal/aviso.md. | Não alterar o ficheiro sem confirmação: a regra não é de escrita e continua a valer. |
+
 ## Amostra de escrita
 
 ```text

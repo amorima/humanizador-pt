@@ -1,5 +1,33 @@
 # Registo de alterações
 
+## 1.1.0
+
+**Comportamento**
+
+- As preferências de língua e estilo da configuração do agente (CLAUDE.md, AGENTS.md, definições, estilos de resposta, memória) deixam de se aplicar ao texto enquanto a skill é usada, salvo pedido do utilizador. As outras instruções mantêm-se.
+- Terminologia por área: design, software, inteligência artificial, saúde, humanidades e ciências sociais, direito, economia, educação e estatística. A skill identifica a área, abre só o ficheiro dela e confirma na web os termos em falta, se puder.
+
+**Fiabilidade em modelos leves**
+
+- Nova secção "Passos obrigatórios" no topo do SKILL.md, depois de testes com Haiku e Sonnet: abrir a área antes de escrever, não responder às perguntas do texto, não resumir nem acrescentar, devolver só o texto final.
+- O grau de certeza passa a estar protegido: "não há provas de que reduza" não pode dar "não reduziu".
+- O verificador ganha `--comparar`, que confronta o original com a reescrita (citações, números e extensão).
+
+**Catálogo de padrões**
+
+- Padrão 4: revelação com dois pontos ("O melhor de tudo: ..."), também no verificador.
+- Os exemplos "Depois" do catálogo e do README deixam de trazer factos que não estavam no "Antes". Referência ao humanizer atualizada para a 5.0.2.
+
+**Menos contexto gasto**
+
+- Nova tabela "O que ler, e quando": um texto curto usa só o SKILL.md e, se for o caso, a área. O catálogo e a variedade só se leem inteiros em textos longos, ficheiros e diagnósticos. Nada se lê duas vezes na mesma conversa.
+- O `registos.md` passa a um ficheiro por género em `referencias/registos/`. O quadro de tratamento passa para `variedade-pt-pt.md`.
+- O verificador escreve cada sugestão uma vez, com as ocorrências por baixo. O formato `--json` não muda.
+
+**Correções**
+
+- No Windows, o verificador perdia os acentos do texto recebido por stdin e deixava passar palavras como "usuário".
+
 ## 1.0.0
 
 Primeira versão pública. A skill chamava-se `humanizar-pt` e passa a chamar-se `humanizador-pt`.

@@ -9,6 +9,7 @@ Uso:
     python3 verificar.py ficheiro.txt
     cat texto.md | python3 verificar.py
     python3 verificar.py ficheiro.md --json
+    python3 verificar.py --comparar original.md novo.md
 
 Sem dependências externas. Ignora blocos de código delimitados por ``` e
 código em linha entre acentos graves.
@@ -82,6 +83,10 @@ PADROES = [
      r"temos o prazer de anunciar|é com (?:enorme |grande )?(?:orgulho|prazer) que anunciamos)\b",
      "Abertura de palco (padrão 4). Começar pelo conteúdo."),
     ("ia", "forte",
+     r"(?:^|[.!?]\s+)(?:e )?(?:[oa] (?:melhor|pior)(?: parte)?(?: de tudo| disto tudo)?|"
+     r"o segredo|o truque|[oa] (?:pormenor|detalhe|parte|coisa) que [^.:!?\n]{3,50}):(?=[ \t]+\S)",
+     "Revelação com dois pontos (padrão 4). Juntar numa frase normal."),
+    ("ia", "forte",
      r",\s*(destacando|sublinhando|evidenciando|refletindo|reflectindo|reforçando|contribuindo|"
      r"promovendo|garantindo|assegurando|consolidando|demonstrando|ressaltando|salientando|"
      r"simbolizando|potenciando|fomentando|impulsionando|enfatizando)\b",
@@ -146,6 +151,16 @@ PADROES = [
     ("decalque", "forte",
      r"\b" + W + r"+,\s+" + W + r"+,\s+e\s+" + W + r"+",
      "Vírgula antes do último 'e' numa enumeração (vírgula de Oxford). Não se usa em português."),
+
+    ("decalque", "forte",
+     r"\b(?:re)?desenh(?:ar|o|as|a|amos|ámos|am|ei|ou|aram|ando|ad[oa]s?)\s+(?:(?:de|d?[oa]s?|uns|umas|uma?|nov[oa]s?|"
+     r"vári[oa]s|tod[oa]s|nossos?|nossas?|seus?|suas?)\s+){0,3}"
+     r"(?:ecrãs?|interfaces?|experiências?|wireframes?|protótipos?|aplicaç(?:ão|ões)|apps?|sites?|websites?|"
+     r"funcionalidades?|APIs?|software)\b",
+     "'Desenhar' por *design* (padrão 19). Conceber, criar, fazer, ou 'o design de'. Fica se for desenho a sério."),
+    ("decalque", "fraco",
+     r"\bdesenhad[oa]s? (?:para|a pensar)\b",
+     "Possível decalque de *designed for* (padrão 19). Concebido, pensado ou feito para."),
 
     # ---------------- Tipografia ----------------
     ("tipografia", "forte", r"—|(?<!\d)–|–(?!\d)",
@@ -233,9 +248,58 @@ def analisar(texto: str):
     return resultados
 
 
+CITACAO = re.compile(r'«([^«»]{3,}?)»|“([^“”]{3,}?)”|"([^"\n]{3,}?)"')
+
+
+def comparar(original: str, novo: str) -> list[str]:
+    """Aponta o que a reescrita pode ter perdido: citações, números e texto."""
+    original, novo = (unicodedata.normalize("NFC", t) for t in (original, novo))
+    avisos = []
+    citacoes_novas = {next(g for g in m.groups() if g) for m in CITACAO.finditer(novo)}
+    for m in CITACAO.finditer(original):
+        citacao = next(g for g in m.groups() if g)
+        if citacao in citacoes_novas:  # o tipo de aspas não interessa
+            continue
+        if citacao in novo:
+            avisos.append(f"Citação sem aspas: {m.group(0)[:90]}")
+        else:
+            avisos.append(f"Citação alterada ou em falta: {m.group(0)[:90]}")
+
+    def numeros(t):
+        # Espaços de milhares contam como parte do número: 2 000 000.
+        return Counter(re.sub(r"\s", "", n) for n in re.findall(r"\d{1,3}(?:[ \u00a0\u202f]\d{3})+\b|\d+(?:[.,:]\d+)*", t))
+    perdidos = numeros(original) - numeros(novo)
+    if perdidos:
+        avisos.append("Números em falta (ou escritos por extenso): " + ", ".join(perdidos))
+    acrescentados = set(numeros(novo)) - set(numeros(original))
+    if acrescentados:
+        avisos.append("Números que não estavam no original: " + ", ".join(sorted(acrescentados)))
+
+    antes, depois = len(original.split()), len(novo.split())
+    if antes >= 100 and depois < antes * 0.75:
+        avisos.append(f"Texto muito mais curto: {antes} para {depois} palavras. Confirmar que só saíram tiques, não ideias.")
+    return avisos
+
+
 def main():
+    # No Windows, stdin e stdout não são UTF-8 por defeito e os acentos perdem-se.
+    for fluxo in (sys.stdin, sys.stdout):
+        if hasattr(fluxo, "reconfigure"):
+            fluxo.reconfigure(encoding="utf-8")
+
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     como_json = "--json" in sys.argv
+    if "--comparar" in sys.argv:
+        if len(args) != 2:
+            sys.exit("Uso: verificar.py --comparar original.md novo.md")
+        textos = []
+        for caminho in args:
+            with open(caminho, encoding="utf-8") as f:
+                textos.append(f.read())
+        avisos = comparar(*textos)
+        print("\n".join(avisos) if avisos else "Citações, números e extensão conferem. Falta confirmar o sentido.")
+        return
+
     if args:
         with open(args[0], encoding="utf-8") as f:
             texto = f.read()
@@ -256,10 +320,14 @@ def main():
     for (cat, forca), n in sorted(contagem.items()):
         print(f"  {cat:<11} {forca:<6} {n}")
     print()
+    # Uma linha por regra: repetir a sugestão em cada ocorrência gasta contexto ao agente.
+    grupos = {}
     for r in res:
-        loc = f"l.{r['linha']}" if r["linha"] else "geral"
-        print(f"[{r['forca']:<5}] {loc:<7} {r['categoria']:<10} «{r['trecho']}»")
-        print(f"          {r['sugestao']}")
+        grupos.setdefault((r["forca"], r["categoria"], r["sugestao"]), []).append(r)
+    for (forca, cat, sugestao), itens in sorted(grupos.items(), key=lambda g: (g[0][0] != "forte", g[1][0]["linha"])):
+        print(f"[{forca}] {cat}: {sugestao}")
+        print("    " + "; ".join(
+            (f"l.{r['linha']} " if r["linha"] else "") + f"«{r['trecho']}»" for r in itens))
     print()
     print("Candidatos, não veredictos. Confirmar cada um no contexto antes de alterar.")
 

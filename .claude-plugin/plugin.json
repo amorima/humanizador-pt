@@ -1,7 +1,7 @@
 {
   "name": "humanizador-pt",
   "description": "Rever ou reescrever texto em português europeu para que soe escrito por uma pessoa de Portugal, sem mudar o que diz.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "António Amorim",
     "url": "https://github.com/amorima"

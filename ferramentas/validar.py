@@ -3,7 +3,8 @@
 
 Verifica que o nome, a versão e a descrição coincidem em todos os ficheiros,
 que os padrões do catálogo estão numerados sem falhas, que as referências a
-ficheiros no SKILL.md existem e que o SKILL.md não passa do limite de palavras.
+ficheiros no SKILL.md existem, que cada área e registo está indicado no SKILL.md e
+que o SKILL.md e as áreas não passam do limite de palavras.
 
 Uso: python3 ferramentas/validar.py
 """
@@ -18,7 +19,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 NOME = "humanizador-pt"
 SKILL_DIR = RAIZ / "skills" / NOME
-LIMITE_PALAVRAS = 4500
+LIMITE_PALAVRAS = 3200
+LIMITE_PALAVRAS_AREA = 450
 
 erros: list[str] = []
 
@@ -99,9 +101,32 @@ if f"{total} padrões" not in readme:
     erros.append(f"O README tem de dizer quantos padrões há ({total} padrões).")
 
 # Ficheiros referidos no SKILL.md
-for ref in sorted(set(re.findall(r"`((?:referencias|scripts)/[\w./-]+)`", skill))):
+for ref in sorted(set(re.findall(r"`((?:referencias|scripts)/[\w./-]+\.\w+)`", skill))):
     if not (SKILL_DIR / ref).is_file():
         erros.append(f"O SKILL.md refere {ref}, que não existe.")
+
+# Áreas e registos: o agente só abre o que o SKILL.md lhe indica
+for pasta in ("areas", "registos"):
+    for caminho in sorted((SKILL_DIR / "referencias" / pasta).glob("*.md")):
+        ref = f"referencias/{pasta}/{caminho.name}"
+        if f"`{caminho.name}`" not in skill or f"`referencias/{pasta}/`" not in skill:
+            erros.append(f"O SKILL.md não indica {ref}, por isso nenhum agente o vai ler.")
+        if pasta == "areas":
+            texto_area = ler(caminho)
+            n = len(texto_area.split())
+            if n > LIMITE_PALAVRAS_AREA:
+                erros.append(f"{ref} tem {n} palavras; o limite é {LIMITE_PALAVRAS_AREA}.")
+            corpo, _, fontes_area = texto_area.partition("## Onde confirmar")
+            if "https://" not in fontes_area:
+                erros.append(f"{ref} precisa de uma secção 'Onde confirmar' com ligações.")
+            numeradas = set(re.findall(r"(?m)^(\d+)\. ", fontes_area))
+            for marca in sorted(set(re.findall(r"\[(\d+)\]", corpo)) - numeradas):
+                erros.append(f"{ref} cita a fonte [{marca}], que não está em 'Onde confirmar'.")
+
+indicados = set(re.findall(r"`([a-z]+\.md)`", skill))
+existentes = {c.name for pasta in ("areas", "registos") for c in (SKILL_DIR / "referencias" / pasta).glob("*.md")}
+for nome_ficheiro in sorted(indicados - existentes):
+    erros.append(f"O SKILL.md indica {nome_ficheiro}, que não existe em areas/ nem em registos/.")
 
 # Nome antigo
 for caminho in [*SKILL_DIR.rglob("*.md"), *SKILL_DIR.rglob("*.py")]:

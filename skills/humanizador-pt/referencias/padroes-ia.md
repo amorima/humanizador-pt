@@ -6,6 +6,8 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 **Lembrete.** Um sinal é indício, não prova. Não declares um texto "escrito por IA" com base nesta lista; limita-te a melhorá-lo. Qualquer destas escolhas pode ser deliberada, e as regras de proteção do SKILL.md (citações, factos, conclusão do autor) vencem sempre o catálogo.
 
+**Exemplos.** Os factos do "Depois" vêm todos do "Antes". Faz o mesmo: se o texto não traz o pormenor e não o sabes com certeza, corta o tique e fica com o que resta.
+
 ---
 
 ## A. Encenar em vez de afirmar
@@ -18,7 +20,7 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 > Antes: O design não é apenas estética; é a forma como o produto comunica com o utilizador. Mais do que uma ferramenta, o Figma tornou-se um espaço de colaboração.
 >
-> Depois: O design determina como o produto comunica com o utilizador. No Figma, a equipa inteira trabalha sobre o mesmo ficheiro.
+> Depois: O design determina como o produto comunica com o utilizador. O Figma é hoje também um espaço de colaboração.
 
 > Antes (partida em duas frases): Isto não significa que todas as opções sejam iguais. Significa que nenhuma regra externa diz qual é a certa.
 >
@@ -30,7 +32,7 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 **Problema:** o remate pede ao leitor que pare numa afirmação em vez de lhe dar outra. Corta-o, e não escrevas outra moral no lugar da que cortaste. Uma frase curta tem lugar quando traz um facto ou consequência que o leitor não deduziria. Se os fragmentos só contam repetições, devolve a contagem à ação ("A impressora encravou três vezes em dez minutos."). Mantém uma interrupção ou uma mudança de ideia deliberada, e o ritmo que o autor já tem. Uma conclusão académica legítima sintetiza, assume limites e abre caminho; não recapitula.
 
-> Antes: A cache reduz trabalho repetido. E isso faz toda a diferença.
+> Antes: A cache reduz trabalho repetido: a mesma consulta passa de 800 para 40 milissegundos. E isso faz toda a diferença.
 >
 > Depois: A cache reduz trabalho repetido: a mesma consulta passa de 800 para 40 milissegundos.
 
@@ -46,7 +48,7 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 > Antes: A confiança é a moeda da era digital. No fundo, o que realmente importa é a experiência.
 >
-> Depois: Os utilizadores abandonam serviços em que não confiam, mesmo que funcionem bem.
+> Depois: Num serviço digital, a confiança e a experiência são o que mais conta para o utilizador.
 
 ### 4. Abertura de palco (forte)
 
@@ -54,9 +56,15 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 **Problema:** anuncia o assunto em vez de o tratar. Corta o anúncio e começa pelo conteúdo. "É importante notar que X" passa a "X". Se a coisa é mesmo importante, o leitor percebe pelo que ela diz. Quando "a parte" aponta para algo que o texto nunca nomeia, nomeia-o. Mantém uma comparação real ("o passo mais lento"), uma parte literal de um todo e um aviso de que o leitor precisa.
 
-> Antes: Neste artigo, vamos explorar como funciona a cache no Next.js. É importante notar que existem várias camadas.
+> Antes: Neste artigo, vamos explorar como funciona a cache no Next.js. É importante notar que existem várias camadas: a memorização de pedidos, a cache de dados e a cache do router.
 >
 > Depois: O Next.js guarda dados em cache em várias camadas: memorização de pedidos, cache de dados e cache do router.
+
+**Revelação com dois pontos:** "O melhor de tudo: ..."; "A melhor parte: ..."; "O pormenor que faz a diferença: ..."; "O segredo: ...". O rótulo cria suspense e os dois pontos entregam a resposta. Junta tudo numa frase normal. Ficam os dois pontos que abrem uma enumeração, uma citação ou uma explicação, e os rótulos de formulários e fichas.
+
+> Antes: O pormenor que faz a diferença: um segundo revisor confirma cada fatura. O melhor de tudo: o sistema avisa o cliente.
+>
+> Depois: Um segundo revisor confirma cada fatura e o sistema avisa o cliente.
 
 ### 5. Discutir com ninguém (forte)
 
@@ -74,7 +82,7 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 > Antes: O evento contou com palestras inspiradoras, debates enriquecedores e momentos de networking. Os participantes saíram com conhecimento, motivação e novas ligações.
 >
-> Depois: O evento teve palestras e debates, com intervalos longos para conversar.
+> Depois: O evento teve palestras, debates e tempo para os participantes se conhecerem.
 
 ### 7. Pronome sujeito repetido e inícios iguais (forte em pt-PT)
 
@@ -112,7 +120,7 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 **Problema:** é o equivalente português do *-ing* superficial do inglês, e talvez o tique mais comum em texto gerado em português. Cola-se uma leitura simbólica a um facto simples. Corta, ou transforma numa afirmação própria se for verificável.
 
-> Antes: A empresa reduziu o consumo de água em 20%, reforçando o seu compromisso com a sustentabilidade e contribuindo para um futuro mais verde.
+> Antes: A empresa reduziu o consumo de água em 20% entre 2023 e 2025, reforçando o seu compromisso com a sustentabilidade e contribuindo para um futuro mais verde.
 >
 > Depois: A empresa reduziu o consumo de água em 20% entre 2023 e 2025.
 
@@ -132,9 +140,9 @@ Adaptação ao português europeu do guia *Signs of AI writing* (WikiProject AI 
 
 **Problema:** palavras que os modelos usam muito mais do que as pessoas, sobretudo em conjunto. Uma isolada num texto longo não é sinal. Três num parágrafo são. Troca pela palavra simples ou corta. "Desempenha um papel fundamental" passa quase sempre a um verbo concreto.
 
-> Antes: A tecnologia desempenha um papel crucial na otimização dos processos, potenciando sinergias e fomentando uma abordagem holística à gestão.
+> Antes: O novo ERP desempenha um papel crucial na otimização dos processos, potenciando sinergias entre o comercial e a produção, que deixam de trocar encomendas em papel.
 >
-> Depois: Com o novo ERP, as encomendas passam do comercial para a produção sem papel.
+> Depois: Com o novo ERP, o comercial e a produção deixam de trocar encomendas em papel.
 
 ### 13. Importância inflacionada (forte)
 
@@ -148,9 +156,9 @@ Variante frequente: uma cena inventada para dramatizar um ganho genérico ("Sent
 >
 > Depois: Exportar um ficheiro de 2 GB passou de 14 para 11 minutos.
 
-> Antes: Num mundo cada vez mais digital, a criação do novo site marca um momento decisivo na história da empresa, refletindo uma visão de futuro.
+> Antes: Num mundo cada vez mais digital, a criação do novo site, em março, marca um momento decisivo na história da empresa, refletindo uma visão de futuro.
 >
-> Depois: O site novo entrou no ar em março e já recebe metade das encomendas.
+> Depois: A empresa criou um site novo em março.
 
 ### 14. Ligação vaga (fraco)
 
@@ -164,9 +172,9 @@ Variante frequente: uma cena inventada para dramatizar um ganho genérico ("Sent
 
 **Problema:** o texto parece um anúncio. Diz o que a coisa é. Em marketing legítimo, mesmo assim, prefere uma afirmação verificável a um adjetivo vazio.
 
-> Antes: Situada no coração do Minho, Esposende é uma vila encantadora com um rico património e paisagens deslumbrantes.
+> Antes: Situada no coração do Minho, na foz do Cávado, Esposende é uma cidade encantadora com paisagens deslumbrantes.
 >
-> Depois: Esposende fica na foz do Cávado, entre Viana do Castelo e a Póvoa de Varzim.
+> Depois: Esposende é uma cidade do Minho, na foz do Cávado.
 
 ### 16. Autoridade emprestada (forte)
 
@@ -211,6 +219,8 @@ Distingue um crédito de um apelo ao prestígio. Numa biografia ou num currícul
 | Isto é sobre X (*this is about*) | Trata-se de X / O tema é X |
 | Fazer sentido (em excesso) | Ser lógico, ter lógica, perceber-se |
 | Endereçar um problema (*address*) | Tratar, resolver, responder a |
+| Desenhar ecrãs, uma solução, uma estratégia (*design*) | Conceber, criar, definir; *o design de* |
+| Desenhado para (*designed for*) | Concebido para, pensado para, feito para |
 | Aplicar para uma vaga (*apply*) | Candidatar-se a |
 | Tomar uma decisão informada | Decidir com conhecimento de causa |
 | Ter um impacto (*have an impact*) | Afetar, influenciar, mudar |
@@ -224,6 +234,8 @@ Distingue um crédito de um apelo ao prestígio. Numa biografia ou num currícul
 | Em ordem a (*in order to*) | Para |
 | Ao nível de (*at the level of*, em excesso) | Em, quanto a |
 | Baseado em (a abrir frase: *Based on...*) | Com base em / A partir de |
+
+Os decalques próprios de cada área profissional estão em `areas/`.
 
 ### 20. Falsos amigos (forte)
 
@@ -264,8 +276,8 @@ Distingue um crédito de um apelo ao prestígio. Numa biografia ou num currícul
 
 > Antes:
 > - **Experiência do utilizador:** A experiência do utilizador foi melhorada com uma nova interface.
-> - **Desempenho:** O desempenho foi otimizado.
-> - **Segurança:** A segurança foi reforçada.
+> - **Desempenho:** O desempenho foi otimizado, com páginas que carregam mais depressa.
+> - **Segurança:** A segurança foi reforçada com cifra de ponta a ponta.
 >
 > Depois: A atualização traz uma interface nova, carrega as páginas mais depressa e cifra os dados de ponta a ponta.
 
@@ -320,4 +332,4 @@ Distingue um crédito de um apelo ao prestígio. Numa biografia ou num currícul
 
 > Antes: Olá Pedro, como sabes, o problema da faturação surgiu porque o plugin não atualiza o NIF quando o cliente muda os dados. Analisei o caso e verifiquei que há 14 faturas afetadas. Tendo em conta que o plugin é usado em várias lojas, parece-me melhor abrir um pedido ao suporte do que alterar o código aqui.
 >
-> Depois: Olá Pedro, prefiro abrir um pedido ao suporte do plugin em vez de mexer no código. Como o plugin está em várias lojas, uma correção nossa partia na próxima atualização. São 14 faturas afetadas; trato delas à mão entretanto.
+> Depois: Olá Pedro, prefiro abrir um pedido ao suporte do plugin em vez de mexer no código. Está instalado em várias lojas. Há 14 faturas afetadas.
